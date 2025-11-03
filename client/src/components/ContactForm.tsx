@@ -46,9 +46,10 @@ export default function ContactForm() {
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 50, rotateX: -10 }}
+            animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: -10 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformStyle: "preserve-3d" }}
           >
             <p className="text-sm uppercase tracking-widest text-muted-foreground mb-4">
               [ СВЯЖИТЕСЬ С НАМИ ]
@@ -67,11 +68,12 @@ export default function ContactForm() {
           </motion.div>
 
           <motion.form
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, y: 50, rotateX: -10 }}
+            animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: -10 }}
+            transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onSubmit={handleSubmit}
             className="space-y-6 p-8 rounded-lg bg-card border border-card-border"
+            style={{ transformStyle: "preserve-3d" }}
           >
             <div>
               <label htmlFor="phone" className="block text-sm uppercase tracking-wider mb-2">

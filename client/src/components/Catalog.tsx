@@ -25,10 +25,11 @@ export default function Catalog() {
     <section id="catalog" className="py-20 lg:py-32 px-6 lg:px-8" ref={ref}>
       <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 60, rotateX: -12 }}
+          animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 60, rotateX: -12 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="mb-16"
+          style={{ transformStyle: "preserve-3d" }}
         >
           <p className="text-sm uppercase tracking-widest text-muted-foreground mb-4">
             [ МОДЕЛИ ]
@@ -46,9 +47,10 @@ export default function Catalog() {
           {models.map((model, index) => (
             <motion.div
               key={model.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.6, delay: index * 0.05 }}
+              initial={{ opacity: 0, y: 50, rotateX: -10 }}
+              animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: -10 }}
+              transition={{ duration: 0.8, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformStyle: "preserve-3d" }}
             >
               <Card className="aspect-[3/4] relative overflow-hidden hover-elevate cursor-pointer group" data-testid={`model-card-${model.id}`}>
                 <div className="absolute inset-0 bg-muted flex items-center justify-center">

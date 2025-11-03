@@ -10,10 +10,11 @@ export default function About() {
     <section id="about" className="py-20 lg:py-32 px-6 lg:px-8" ref={ref}>
       <div className="max-w-4xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 60, rotateX: -12 }}
+          animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 60, rotateX: -12 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12"
+          style={{ transformStyle: "preserve-3d" }}
         >
           <p className="text-sm uppercase tracking-widest text-muted-foreground mb-4">
             [ О ПРОЕКТЕ ]
@@ -24,10 +25,11 @@ export default function About() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          initial={{ opacity: 0, y: 50, rotateX: -8 }}
+          animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: -8 }}
+          transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="text-lg md:text-xl leading-relaxed text-muted-foreground space-y-6"
+          style={{ transformStyle: "preserve-3d" }}
         >
           <p data-testid="text-about-1">
             Мы ценим долгосрочные партнёрские отношения, строго соблюдаем сроки 

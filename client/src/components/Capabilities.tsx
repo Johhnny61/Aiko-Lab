@@ -23,10 +23,11 @@ export default function Capabilities() {
     <section id="capabilities" className="py-20 lg:py-32 px-6 lg:px-8 bg-muted/30" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 60, rotateX: -12 }}
+          animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 60, rotateX: -12 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-16"
+          style={{ transformStyle: "preserve-3d" }}
         >
           <p className="text-sm uppercase tracking-widest text-muted-foreground mb-4">
             [ ВОЗМОЖНОСТИ ]
@@ -40,11 +41,12 @@ export default function Capabilities() {
           {capabilities.map((capability, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              initial={{ opacity: 0, y: 50, rotateX: -8 }}
+              animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: -8 }}
+              transition={{ duration: 0.8, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="flex gap-4 p-6 rounded-lg bg-card border border-card-border hover-elevate"
               data-testid={`capability-${index}`}
+              style={{ transformStyle: "preserve-3d" }}
             >
               <div className="flex-shrink-0 mt-1">
                 <CheckCircle2 className="w-6 h-6 text-primary" />
