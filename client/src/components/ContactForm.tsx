@@ -137,8 +137,11 @@ export default function ContactForm() {
                 htmlFor="policy"
                 className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
               >
-                Ознакомлен(а) с Политикой обработки персональных данных и даю согласие 
-                на обработку своих персональных данных
+                Ознакомлен(а) с{" "}
+                <a href="/policy" target="_blank" className="text-primary hover:underline">
+                  Политикой обработки персональных данных
+                </a>
+                {" "}и даю согласие на обработку своих персональных данных
               </label>
             </div>
 

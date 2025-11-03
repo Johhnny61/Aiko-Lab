@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLocation } from "wouter";
 import { Card } from "@/components/ui/card";
 
 // todo: remove mock functionality - replace with real models data
@@ -20,6 +21,7 @@ const models = [
 export default function Catalog() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [, setLocation] = useLocation();
 
   return (
     <section id="catalog" className="py-20 lg:py-32 px-6 lg:px-8" ref={ref}>
@@ -51,6 +53,7 @@ export default function Catalog() {
               animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: -10 }}
               transition={{ duration: 0.8, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformStyle: "preserve-3d" }}
+              onClick={() => setLocation(`/model/${model.id}`)}
             >
               <Card className="aspect-[3/4] relative overflow-hidden hover-elevate cursor-pointer group" data-testid={`model-card-${model.id}`}>
                 <div className="absolute inset-0 bg-muted flex items-center justify-center">
