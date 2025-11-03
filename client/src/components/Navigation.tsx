@@ -46,18 +46,18 @@ export default function Navigation() {
 
             <nav className="hidden lg:flex items-center gap-8">
               <button
+                onClick={() => scrollToSection("catalog")}
+                className="text-sm uppercase tracking-wider hover:text-primary transition-colors"
+                data-testid="link-catalog"
+              >
+                Модели
+              </button>
+              <button
                 onClick={() => scrollToSection("about")}
                 className="text-sm uppercase tracking-wider hover:text-primary transition-colors"
                 data-testid="link-about"
               >
                 О проекте
-              </button>
-              <button
-                onClick={() => scrollToSection("capabilities")}
-                className="text-sm uppercase tracking-wider hover:text-primary transition-colors"
-                data-testid="link-capabilities"
-              >
-                Возможности
               </button>
               <button
                 onClick={() => scrollToSection("contacts")}
@@ -134,18 +134,18 @@ export default function Navigation() {
 
               <nav className="flex flex-col gap-2 p-6 flex-1">
                 <button
+                  onClick={() => scrollToSection("catalog")}
+                  className="text-left text-2xl font-semibold py-4 hover:text-primary transition-colors"
+                  data-testid="link-catalog-mobile"
+                >
+                  Модели
+                </button>
+                <button
                   onClick={() => scrollToSection("about")}
                   className="text-left text-2xl font-semibold py-4 hover:text-primary transition-colors"
                   data-testid="link-about-mobile"
                 >
                   О проекте
-                </button>
-                <button
-                  onClick={() => scrollToSection("capabilities")}
-                  className="text-left text-2xl font-semibold py-4 hover:text-primary transition-colors"
-                  data-testid="link-capabilities-mobile"
-                >
-                  Возможности
                 </button>
                 <button
                   onClick={() => scrollToSection("contacts")}

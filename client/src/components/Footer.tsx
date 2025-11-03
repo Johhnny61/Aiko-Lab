@@ -18,13 +18,13 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#about" className="hover:text-primary transition-colors" data-testid="link-footer-about">
-                  О проекте
+                <a href="#catalog" className="hover:text-primary transition-colors" data-testid="link-footer-catalog">
+                  Модели
                 </a>
               </li>
               <li>
-                <a href="#capabilities" className="hover:text-primary transition-colors" data-testid="link-footer-capabilities">
-                  Возможности
+                <a href="#about" className="hover:text-primary transition-colors" data-testid="link-footer-about">
+                  О проекте
                 </a>
               </li>
               <li>

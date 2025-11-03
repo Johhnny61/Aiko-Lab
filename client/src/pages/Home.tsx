@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Catalog from "@/components/Catalog";
 import Capabilities from "@/components/Capabilities";
 import ContactForm from "@/components/ContactForm";
 import Contacts from "@/components/Contacts";
@@ -12,6 +13,7 @@ export default function Home() {
       <Navigation />
       <Hero />
       <About />
+      <Catalog />
       <Capabilities />
       <ContactForm />
       <Contacts />
