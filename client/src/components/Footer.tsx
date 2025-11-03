@@ -1,5 +1,12 @@
 import { Instagram, Send } from "lucide-react";
 
+const scrollToSection = (id: string) => {
+  const element = document.getElementById(id);
+  if (element) {
+    element.scrollIntoView({ behavior: "smooth" });
+  }
+};
+
 export default function Footer() {
   return (
     <footer className="border-t border-border py-12 px-6 lg:px-8">
@@ -18,19 +25,31 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#catalog" className="hover:text-primary transition-colors" data-testid="link-footer-catalog">
+                <button
+                  onClick={() => scrollToSection("catalog")}
+                  className="hover:text-primary transition-colors text-left"
+                  data-testid="link-footer-catalog"
+                >
                   Модели
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#about" className="hover:text-primary transition-colors" data-testid="link-footer-about">
+                <button
+                  onClick={() => scrollToSection("about")}
+                  className="hover:text-primary transition-colors text-left"
+                  data-testid="link-footer-about"
+                >
                   О проекте
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#contacts" className="hover:text-primary transition-colors" data-testid="link-footer-contacts">
+                <button
+                  onClick={() => scrollToSection("contacts")}
+                  className="hover:text-primary transition-colors text-left"
+                  data-testid="link-footer-contacts"
+                >
                   Контакты
-                </a>
+                </button>
               </li>
             </ul>
           </div>

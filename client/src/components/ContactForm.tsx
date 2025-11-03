@@ -3,13 +3,16 @@ import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ContactForm() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [details, setDetails] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
@@ -17,10 +20,10 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!phone || !agreed) {
+    if (!name || !phone || !agreed) {
       toast({
         title: "Ошибка",
-        description: "Пожалуйста, заполните все поля и примите политику конфиденциальности",
+        description: "Пожалуйста, заполните все обязательные поля и примите политику конфиденциальности",
         variant: "destructive",
       });
       return;
@@ -36,7 +39,9 @@ export default function ContactForm() {
       description: "Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.",
     });
     
+    setName("");
     setPhone("");
+    setDetails("");
     setAgreed(false);
     setIsSubmitting(false);
   };
@@ -76,8 +81,24 @@ export default function ContactForm() {
             style={{ transformStyle: "preserve-3d" }}
           >
             <div>
+              <label htmlFor="name" className="block text-sm uppercase tracking-wider mb-2">
+                Имя <span className="text-destructive">*</span>
+              </label>
+              <Input
+                id="name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Ваше имя"
+                className="w-full"
+                data-testid="input-name"
+                required
+              />
+            </div>
+
+            <div>
               <label htmlFor="phone" className="block text-sm uppercase tracking-wider mb-2">
-                Номер WhatsApp
+                Номер WhatsApp <span className="text-destructive">*</span>
               </label>
               <Input
                 id="phone"
@@ -87,6 +108,21 @@ export default function ContactForm() {
                 placeholder="+996 700 522 578"
                 className="w-full"
                 data-testid="input-phone"
+                required
+              />
+            </div>
+
+            <div>
+              <label htmlFor="details" className="block text-sm uppercase tracking-wider mb-2">
+                Дополнительная информация о запросе
+              </label>
+              <Textarea
+                id="details"
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                placeholder="Расскажите подробнее о вашем проекте..."
+                className="w-full min-h-[120px]"
+                data-testid="textarea-details"
               />
             </div>
 
