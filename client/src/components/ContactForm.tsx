@@ -1,0 +1,121 @@
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useToast } from "@/hooks/use-toast";
+
+export default function ContactForm() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [phone, setPhone] = useState("");
+  const [agreed, setAgreed] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!phone || !agreed) {
+      toast({
+        title: "Ошибка",
+        description: "Пожалуйста, заполните все поля и примите политику конфиденциальности",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    // todo: remove mock functionality
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    toast({
+      title: "Спасибо!",
+      description: "Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.",
+    });
+    
+    setPhone("");
+    setAgreed(false);
+    setIsSubmitting(false);
+  };
+
+  return (
+    <section id="contact-form" className="py-20 lg:py-32 px-6 lg:px-8" ref={ref}>
+      <div className="max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.8 }}
+          >
+            <p className="text-sm uppercase tracking-widest text-muted-foreground mb-4">
+              [ СВЯЖИТЕСЬ С НАМИ ]
+            </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+              Узнайте о сотрудничестве первыми
+            </h2>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+              Мы предлагаем персональные условия для долгосрочных партнёров. 
+              Оставьте свои контакты, и мы свяжемся с вами, чтобы обсудить 
+              детали вашего проекта.
+            </p>
+            <p className="text-xl font-semibold">
+              Добро пожаловать в комьюнити Aiko Lab!
+            </p>
+          </motion.div>
+
+          <motion.form
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            onSubmit={handleSubmit}
+            className="space-y-6 p-8 rounded-lg bg-card border border-card-border"
+          >
+            <div>
+              <label htmlFor="phone" className="block text-sm uppercase tracking-wider mb-2">
+                Номер WhatsApp
+              </label>
+              <Input
+                id="phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+996 700 522 578"
+                className="w-full"
+                data-testid="input-phone"
+              />
+            </div>
+
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id="policy"
+                checked={agreed}
+                onCheckedChange={(checked) => setAgreed(checked as boolean)}
+                data-testid="checkbox-policy"
+              />
+              <label
+                htmlFor="policy"
+                className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
+              >
+                Ознакомлен(а) с Политикой обработки персональных данных и даю согласие 
+                на обработку своих персональных данных
+              </label>
+            </div>
+
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full"
+              disabled={isSubmitting}
+              data-testid="button-submit-form"
+            >
+              {isSubmitting ? "Отправка..." : "Отправить"}
+            </Button>
+          </motion.form>
+        </div>
+      </div>
+    </section>
+  );
+}
